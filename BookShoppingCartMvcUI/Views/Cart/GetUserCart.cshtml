@@ -44,7 +44,8 @@
         </table>
 
         <div class="my-2">
-            <h5>Total(UAH): </h5>@(Model.CartDetails.Select(item=>item.Book.Price*item.Quantity).Sum())
+            <h5>Total(UAH): </h5>
+            @(Model.CartDetails.Select(item=>item.Book.Price*item.Quantity).Sum())
         </div>
 
         <div class="my-2">
