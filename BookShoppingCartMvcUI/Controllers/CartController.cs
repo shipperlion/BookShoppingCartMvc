@@ -43,5 +43,13 @@ namespace BookShoppingCartMvcUI.Controllers
             var cartItem = await _cartRepo.GetCartItemCount();
             return Ok(cartItem);
         }
+
+        public async Task<IActionResult> Checkout()
+        {
+            bool isCheckedOut = await _cartRepo.DoCheckout();
+            if (!isCheckedOut)
+                throw new Exception("The checkout was not successful on the server side");
+            return RedirectToAction("Index", "Home");
+        }
     }
 }
