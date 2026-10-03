@@ -6,11 +6,11 @@ namespace BookShoppingCartMvcUI.Controllers
     [Authorize]
     public class CartController : Controller
     {
-        private readonly ICartRepository _cartRepo;
+        private readonly ICartRepository _cartRepository;
 
-        public CartController(ICartRepository cartRepo)
+        public CartController(ICartRepository cartRepository)
         {
-            this._cartRepo = cartRepo;
+            this._cartRepository = cartRepository;
         }
         public IActionResult Index()
         {
@@ -19,7 +19,7 @@ namespace BookShoppingCartMvcUI.Controllers
 
         public async Task <IActionResult> AddItem(int bookId, int quantity = 1, int redirect = 0)
         {
-            var cartCount = await _cartRepo.AddItem(bookId, quantity);
+            var cartCount = await _cartRepository.AddItem(bookId, quantity);
             if (redirect == 0)
                 return Ok(cartCount);
 
@@ -28,19 +28,19 @@ namespace BookShoppingCartMvcUI.Controllers
 
         public async Task<IActionResult> RemoveItem (int bookId)
         {
-            var cartCount = await _cartRepo.RemoveItem(bookId);
+            var cartCount = await _cartRepository.RemoveItem(bookId);
             return RedirectToAction("GetUserCart");
         }
 
         public async Task<IActionResult> GetUserCart()
         {
-            var cart = await _cartRepo.GetUserCart();
+            var cart = await _cartRepository.GetUserCart();
             return View(cart);
         }
 
         public async Task<IActionResult> GetTotalItemsInCart()
         {
-            var cartItem = await _cartRepo.GetCartItemCount();
+            var cartItem = await _cartRepository.GetCartItemCount();
             return Ok(cartItem);
         }
 
@@ -55,7 +55,7 @@ namespace BookShoppingCartMvcUI.Controllers
         {
             if(!ModelState.IsValid)
                 return View(model);
-            bool isCheckedOut = await _cartRepo.DoCheckout(model);
+            bool isCheckedOut = await _cartRepository.DoCheckout(model);
             if (!isCheckedOut)
                 return RedirectToAction(nameof(OrderFailure));
             return RedirectToAction(nameof(OrderSuccess));

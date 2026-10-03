@@ -40,7 +40,7 @@
                         class="btn btn-info">Toggle Payment Status</a>
 
                         @await Html.PartialAsync("/Views/AdminOperations/_OrderDetailModal.cshtml",
-                        new OrderDetailModal {
+                        new OrderDetailModalDTO {
                             DivId=order.Id.ToString(),
                             OrderDetails = order.OrderDetails })
                     </td>

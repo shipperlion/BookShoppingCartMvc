@@ -227,6 +227,28 @@ namespace BookShoppingCartMvcUI.Data.Migrations
                     b.ToTable("ShoppingCart");
                 });
 
+            modelBuilder.Entity("BookShoppingCartMvcUI.Models.Stock", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookId")
+                        .IsUnique();
+
+                    b.ToTable("Stock");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -485,6 +507,17 @@ namespace BookShoppingCartMvcUI.Data.Migrations
                     b.Navigation("Order");
                 });
 
+            modelBuilder.Entity("BookShoppingCartMvcUI.Models.Stock", b =>
+                {
+                    b.HasOne("BookShoppingCartMvcUI.Models.Book", "Book")
+                        .WithOne("Stock")
+                        .HasForeignKey("BookShoppingCartMvcUI.Models.Stock", "BookId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -541,6 +574,9 @@ namespace BookShoppingCartMvcUI.Data.Migrations
                     b.Navigation("CartDetails");
 
                     b.Navigation("OrderDetails");
+
+                    b.Navigation("Stock")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("BookShoppingCartMvcUI.Models.Genre", b =>

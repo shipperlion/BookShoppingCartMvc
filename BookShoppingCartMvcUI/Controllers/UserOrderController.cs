@@ -6,15 +6,15 @@ namespace BookShoppingCartMvcUI.Controllers
     [Authorize]
     public class UserOrderController : Controller
     {
-        private readonly IUserOrderRepository _userOrderRepo;
+        private readonly IUserOrderRepository _userOrderRepository;
 
-        public UserOrderController(IUserOrderRepository userOrderRepo)
+        public UserOrderController(IUserOrderRepository userOrderRepository)
         {
-            _userOrderRepo = userOrderRepo;
+            _userOrderRepository = userOrderRepository;
         }
         public async Task<IActionResult> UserOrders()
         {
-            var orders = await _userOrderRepo.UserOrders();
+            var orders = await _userOrderRepository.UserOrders();
             return View(orders);
         }
     }
