@@ -4,20 +4,20 @@ namespace BookShoppingCartMvcUI.Repositories
 {
     public class StockRepository : IStockRepository
     {
-        private readonly ApplicationDbContext _context;
+        private readonly ApplicationDbContext _db;
 
         public StockRepository(ApplicationDbContext context)
         {
-            _context = context;
+            _db = context;
         }
 
         public async Task<Stock?> GetStockByBookId(int bookId)
-            => await _context.Stocks.FirstOrDefaultAsync(s => s.BookId == bookId);
+            => await _db.Stocks.FirstOrDefaultAsync(s => s.BookId == bookId);
 
         public async Task<IEnumerable<StockDisplayModel>> GetStocks(string searchTerm = "")
         {
-            var stocks = await (from book in _context.Books
-                                join stock in _context.Stocks
+            var stocks = await (from book in _db.Books
+                                join stock in _db.Stocks
                                 on book.Id equals stock.BookId
                                 into book_stock
                                 from bookStock in book_stock.DefaultIfEmpty()
@@ -42,11 +42,11 @@ namespace BookShoppingCartMvcUI.Repositories
                     BookId = stockToManage.BookId,
                     Quantity = stockToManage.Quantity
                 };
-                _context.Stocks.Add(stock);
+                _db.Stocks.Add(stock);
             }
             else
                 existingStock.Quantity = stockToManage.Quantity;
-            await _context.SaveChangesAsync();
+            await _db.SaveChangesAsync();
         }
     }
 }
