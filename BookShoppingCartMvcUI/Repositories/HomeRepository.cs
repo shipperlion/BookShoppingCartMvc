@@ -23,6 +23,10 @@ namespace BookShoppingCartMvcUI.Repositories
             IEnumerable<Book> books = await (from book in _db.Books
                          join genre in _db.Genres
                          on book.GenreId equals genre.Id
+                         join stock in _db.Stocks
+                         on book.Id equals stock.BookId
+                         into book_stocks
+                         from bookWithStock in book_stocks.DefaultIfEmpty()
                          // TODO: Check how search term should work. With .StartsWith() or .Contains()?
                          where string.IsNullOrWhiteSpace(searchTerm) || (book != null && book.Title.ToLower().Contains(searchTerm))
                          select new Book
@@ -34,6 +38,7 @@ namespace BookShoppingCartMvcUI.Repositories
                              GenreId = book.GenreId,
                              Price = book.Price,
                              GenreName = genre.GenreName,
+                             Quantity = bookWithStock==null?0:bookWithStock.Quantity
                          }
                          ).ToListAsync();
             if (genreId > 0)

@@ -22,5 +22,7 @@ namespace BookShoppingCartMvcUI.Models
         public Stock Stock { get; set; }
         [NotMapped]
         public string GenreName {  get; set; }
+        [NotMapped]
+        public int Quantity { get; set; }
     }
 }
