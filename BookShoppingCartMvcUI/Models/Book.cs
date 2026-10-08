@@ -8,8 +8,9 @@ namespace BookShoppingCartMvcUI.Models
     {
         public int Id { get; set; }
         [Required, MaxLength(200)]
-        public string Title { get; set; }
-        public string Author { get; set; }
+        public string? Title { get; set; }
+        [Required, MaxLength(200)]
+        public string? Author { get; set; }
         [Required]
         public double Price { get; set; }
         public string? Image { get; set; }

@@ -32,7 +32,8 @@ namespace BookShoppingCartMvcUI.Data.Migrations
 
                     b.Property<string>("Author")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<int>("GenreId")
                         .HasColumnType("int");
