@@ -88,5 +88,10 @@ namespace BookShoppingCartMvcUI.Controllers
                 nameof(UpdateOrderStatus),
                 new { orderId = model.OrderId});
         }
+
+        public IActionResult Dashboard()
+        {
+            return View();
+        }
     }
 }
